@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#efefec,#0e0f10);--ink:light-dark(#111214,#ececea);--mute:light-dark(#45484d,#9a9da3);
---line:light-dark(#d9d9d4,#26282b);--panel:light-dark(#e5e5e1,#16181a);
+--bg:light-dark(#f1eee8,#0e0f10);--ink:light-dark(#111214,#ececea);--mute:light-dark(#45484d,#9a9da3);
+--line:light-dark(#dbd6cc,#26282b);--panel:light-dark(#e7e3db,#16181a);
 --acc:light-dark(#e2441b,#ff6b3d);--accsoft:light-dark(#fde7df,#2a1710)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -95,7 +95,7 @@ footer{font-size:13px;color:var(--mute);margin-top:40px}
 </style>
 <script>{const R=document.documentElement;R.dataset.accent='graphite';try{const t=localStorage.getItem('theme');if(t)R.dataset.theme=t;const a=localStorage.getItem('accent');if(a)R.dataset.accent=a}catch(e){}}</script>
 <style>
-:root[data-accent=graphite]{--acc:light-dark(#111111,#ededed);--accsoft:light-dark(#e4e4e1,#232323)}
+:root[data-accent=graphite]{--acc:light-dark(#111111,#ededed);--accsoft:light-dark(#e3dfd6,#232323)}
 :root[data-accent=teal]{--acc:light-dark(#0f766e,#2dd4bf);--accsoft:light-dark(#e2f3f1,#11302c)}
 :root[data-accent=blue]{--acc:light-dark(#1f4fd1,#7aa2ff);--accsoft:light-dark(#e7eefc,#16213a)}
 :root[data-accent=orange]{--acc:light-dark(#e2441b,#ff6b3d);--accsoft:light-dark(#fde7df,#2a1710)}
@@ -209,7 +209,7 @@ a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underl
 <a class="btn" href="https://github.com/msingh9365/">GitHub</a>
 </div>
 </div>
-<footer>Bengaluru, India · Tip: click my name, or press C, to change the colour.</footer>
+<footer>Bengaluru, India · Tip: click my name, or press C, to change the colour. Press <kbd>`</kbd> or <a href="#" data-term>open a terminal</a>.</footer>
 </section>
 </main>
 </div>
@@ -264,5 +264,6 @@ const next=()=>{const n=A[(A.indexOf(R.dataset.accent)+1)%A.length];R.dataset.ac
 document.querySelectorAll('[data-egg]').forEach(e=>e.addEventListener('click',ev=>{if(e.tagName==='A'&&!ev.detail)return;ev.preventDefault();next()}));
 addEventListener('keydown',e=>{if(e.key==='c'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))next()});
 }</script>
+<script src="terminal.js"></script>
 </body>
 </html>
