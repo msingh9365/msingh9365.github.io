@@ -47,6 +47,19 @@ h2{font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
+<style>
+a{cursor:pointer;transition:color .15s,text-decoration-color .15s,background-color .15s,border-color .15s}
+a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.btn:hover,.mt:hover{background:var(--panel);text-decoration:none}
+.btn.pri:hover{background:var(--ink);opacity:.85;color:var(--bg)}
+.item{position:relative}
+.item h3 a::before{content:"";position:absolute;inset:0;border-radius:14px}
+.item h3 a::after,.co::after,.arch a::after{display:inline-block;transition:transform .15s}
+.item:hover h3 a::after,.co:hover::after,.arch a:hover::after{transform:translate(2px,-2px)}
+.item:hover h3 a{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.menu a:hover{text-decoration:none}
+@media(prefers-reduced-motion:reduce){a,.item h3 a::after,.co::after,.arch a::after{transition:none}}
+</style>
 </head>
 <body>
 <header><nav class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px">
