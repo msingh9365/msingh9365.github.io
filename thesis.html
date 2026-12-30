@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e0f10);--ink:light-dark(#111214,#ececea);--mute:light-dark(#5d6066,#9a9da3);
---line:light-dark(#e6e6e3,#26282b);--panel:light-dark(#f4f4f2,#16181a);--acc:light-dark(#e2441b,#ff6b3d);--accsoft:light-dark(#fde7df,#2a1710)}
+--bg:light-dark(#f6f6f4,#0e0f10);--ink:light-dark(#111214,#ececea);--mute:light-dark(#45484d,#9a9da3);
+--line:light-dark(#dededa,#26282b);--panel:light-dark(#ececea,#16181a);--acc:light-dark(#e2441b,#ff6b3d);--accsoft:light-dark(#fde7df,#2a1710)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -21,7 +21,7 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 </style>
 <script>{const R=document.documentElement;R.dataset.accent='graphite';try{const t=localStorage.getItem('theme');if(t)R.dataset.theme=t;const a=localStorage.getItem('accent');if(a)R.dataset.accent=a}catch(e){}}</script>
 <style>
-:root[data-accent=graphite]{--acc:light-dark(#111111,#ededed);--accsoft:light-dark(#ececec,#232323)}
+:root[data-accent=graphite]{--acc:light-dark(#111111,#ededed);--accsoft:light-dark(#e4e4e1,#232323)}
 :root[data-accent=teal]{--acc:light-dark(#0f766e,#2dd4bf);--accsoft:light-dark(#e2f3f1,#11302c)}
 :root[data-accent=blue]{--acc:light-dark(#1f4fd1,#7aa2ff);--accsoft:light-dark(#e7eefc,#16213a)}
 :root[data-accent=orange]{--acc:light-dark(#e2441b,#ff6b3d);--accsoft:light-dark(#fde7df,#2a1710)}
