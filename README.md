@@ -17,7 +17,7 @@ Every push to `main` deploys the site through `.github/workflows/deploy.yml`.
 
 ## Switching back to the old site
 
-The previous Astro site lives on the branch `claude/friendly-cerf-wxp804` and is tagged `old-site-2026-12`.
+The previous Astro site lives on the branch `claude/friendly-cerf-wxp804`.
 
 1. Open the repo's **Actions** tab and pick **Deploy to GitHub Pages**.
 2. Click **Run workflow**, choose the branch `claude/friendly-cerf-wxp804`, and run it.
