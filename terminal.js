@@ -40,7 +40,7 @@ const cmds={
  education(){table(D.edu)},
  skills(){table(D.skills)},
  ls(a){if(!a||/^projects?\/?$/.test(a)){table(D.projects.map(p=>[p[0],p[1]]));ln('type open <name> to read one','d')}else ln('ls: '+a+': no such directory','e')},
- open(a){a=(a||'').toLowerCase();const p=D.projects.find(p=>p[0]===a||p[1].toLowerCase().includes(a));const l=D.links[a];if(!a){ln('usage: open <name>','e');return}if(p){ln('opening '+p[1]+' …','d');setTimeout(()=>location.href=p[2],350)}else if(l){ln('opening '+a+' …','d');lnk(l.replace('mailto:',''),l);if(/^https?:/.test(l))window.open(l,'_blank','noopener')}else ln('open: '+a+': not found. Try ls projects','e')},
+ open(a){a=(a||'').toLowerCase();const p=D.projects.find(p=>p[0]===a||p[1].toLowerCase().includes(a));const l=D.links[a];if(!a){ln('usage: open <name>','e');return}if(p){ln('opening '+p[1]+' …','d');setTimeout(()=>window.open(p[2],'_blank','noopener'),350)}else if(l){ln('opening '+a+' …','d');lnk(l.replace('mailto:',''),l);if(/^https?:/.test(l))window.open(l,'_blank','noopener')}else ln('open: '+a+': not found. Try ls projects','e')},
  contact(){lnk('msingh9365@gmail.com','mailto:msingh9365@gmail.com');lnk('linkedin.com/in/msingh9365',D.links.linkedin);lnk('github.com/msingh9365',D.links.github)},
  resume(){cmds.open('resume')},
  theme(a){if(a!=='dark'&&a!=='light'){ln('usage: theme dark|light','e');return}R.dataset.theme=a;save('theme',a);ln('theme set to '+a,'d')},

@@ -219,18 +219,18 @@ a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underl
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tags=a=>`<div class="tags">${a.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
 const jobs=[
-{co:'Intel',url:'https://www.intel.com',role:'AI Software Engineer, Graduate Intern · Bengaluru',when:'Jul 2025 to now',pts:[
+{co:'Intel',role:'AI Software Engineer, Graduate Intern · Bengaluru',when:'Jul 2025 to now',pts:[
 'Building internal MCP servers, including one that turns plain-English questions into SQL over a multi-table database.',
 'Building the agent framework that orchestrates these servers into one assistant, with tool calling on the GitHub Copilot SDK.',
 'Working toward a multi-MCP setup where one orchestrator coordinates several specialised servers.'],
 t:['MCP','AI agents','Text to SQL','GitHub Copilot SDK']},
-{co:'Infosys',url:'https://www.infosys.com',role:'Specialist Programmer · Pune',when:'Aug 2021 to Oct 2024',pts:[
+{co:'Infosys',role:'Specialist Programmer · Pune',when:'Aug 2021 to Oct 2024',pts:[
 'Built large-scale Spark pipelines on Azure HDInsight and Data Factory, cutting processing time by up to 30%.',
 'Built CI/CD pipelines on Azure DevOps for Spark pipelines inherited from another team, which had none, automating their builds and releases.',
 'Received the Outstanding Performance Rating and the INSTA Award in 2022.'],
 t:['Apache Spark','Azure HDInsight','Data Factory','Azure DevOps']}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="item"><div class="when">${esc(j.when)}</div><div><h3><a class="co" href="${j.url}">${esc(j.co)}</a></h3><p class="role">${esc(j.role)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${tags(j.t)}</div></article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="item"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.co)}</h3><p class="role">${esc(j.role)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${tags(j.t)}</div></article>`).join('');
 const projs=[
 {t:'YouTube trend and sentiment analysis',k:'2026',d:'A PySpark pipeline that turns raw state-wise video and comment dumps into a dashboard of what is trending and how people feel about it.',t2:['PySpark','Delta Lake','Sentence-BERT'],u:'youtube-trend-sentiment'},
 {t:'Multi-paradigm image retrieval',k:'2026',d:'Six image retrieval methods compared under the same conditions, from handcrafted descriptors to ResNet-18, plus a 76-dimension descriptor I designed.',t2:['PyTorch','ResNet-18','Gradio'],u:'multi-paradigm-cbir'},
@@ -265,5 +265,6 @@ document.querySelectorAll('[data-egg]').forEach(e=>e.addEventListener('click',ev
 addEventListener('keydown',e=>{if(e.key==='c'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))next()});
 }</script>
 <script src="terminal.js"></script>
+<script>document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.startsWith('#')&&!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}})</script>
 </body>
 </html>

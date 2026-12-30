@@ -91,4 +91,5 @@ const next=()=>{const n=A[(A.indexOf(R.dataset.accent)+1)%A.length];R.dataset.ac
 document.querySelectorAll('[data-egg]').forEach(e=>e.addEventListener('click',ev=>{if(e.tagName==='A'&&!ev.detail)return;ev.preventDefault();next()}));
 addEventListener('keydown',e=>{if(e.key==='c'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))next()});
 }</script>
+<script>document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'})</script>
 </body></html>
