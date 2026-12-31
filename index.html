@@ -144,6 +144,15 @@ a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underl
 .menu{margin-top:28px}
 main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 18px}
 </style>
+<style>
+.lg{display:grid;place-items:center;width:52px;height:34px;border-radius:9px;background:#fff;border:1px solid light-dark(#e2ddd3,#2c2e31);margin-bottom:10px;overflow:hidden;filter:grayscale(1);opacity:.85;transition:filter .25s,opacity .25s,transform .25s,box-shadow .25s}
+.lg img{height:16px;width:auto;max-width:80%;display:block}.lg img.inf{height:22px}.lg img.iit{height:24px}
+.item:hover .lg,.ed:hover .lg{filter:none;opacity:1;transform:translateY(-1px);box-shadow:0 6px 14px -6px light-dark(rgba(0,0,0,.2),rgba(0,0,0,.6))}
+.edu .ed{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px}
+.edu .ed .lg{grid-row:span 2;margin:0}
+.edu .ed span:last-child{grid-column:2}
+@media(prefers-reduced-motion:reduce){.lg{transition:none}}
+</style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -153,15 +162,6 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <p class="title">AI Software Engineer Intern at Intel</p>
 <p class="title" style="margin-top:2px;color:var(--mute)">M.Tech CSE, IIT Ropar</p>
 <p class="pitch">I build AI agents and the data pipelines behind them.</p>
-<div class="aff" aria-label="Affiliations">
-<p class="aff-h">Affiliations</p>
-<ul class="aff-l"><li>AI Software Engineer Intern @ Intel</li><li>M.Tech CSE @ IIT Ropar</li><li>ex-Specialist Programmer @ Infosys</li></ul>
-<div class="aff-logos">
-<span class="tile" title="Intel"><img src="assets/images/intel.svg" alt="Intel"></span>
-<span class="tile" title="IIT Ropar"><img class="iit" src="assets/images/logo_iitrpr.webp" alt="IIT Ropar"></span>
-<span class="tile" title="Infosys"><img class="inf" src="assets/images/infosys-logo.svg" alt="Infosys"></span>
-</div>
-</div>
 <ul class="menu">
 <li><a href="#about">About</a></li>
 <li><a href="#experience">Experience</a></li>
@@ -226,7 +226,7 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <section>
 <h2>Education</h2>
 <div class="edu">
-<div><b>M.Tech, Computer Science and Engineering</b><span>IIT Ropar · 2025 to 2027</span></div>
+<div class="ed"><span class="lg"><img class="iit" src="assets/images/logo_iitrpr.webp" alt="IIT Ropar logo"></span><b>M.Tech, Computer Science and Engineering</b><span>IIT Ropar · 2025 to 2027</span></div>
 <div><b>B.Tech, Electronics and Communication</b><span>Haldia Institute of Technology · 2017 to 2021</span></div>
 </div>
 </section>
@@ -251,18 +251,18 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tags=a=>`<div class="tags">${a.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
 const jobs=[
-{co:'Intel',role:'AI Software Engineer, Graduate Intern · Bengaluru',when:'Jul 2025 to now',pts:[
+{co:'Intel',logo:'assets/images/intel.svg',lc:'',role:'AI Software Engineer, Graduate Intern · Bengaluru',when:'Jul 2025 to now',pts:[
 'Building internal MCP servers, including one that turns plain-English questions into SQL over a multi-table database.',
 'Building the agent framework that orchestrates these servers into one assistant, with tool calling on the GitHub Copilot SDK.',
 'Working toward a multi-MCP setup where one orchestrator coordinates several specialised servers.'],
 t:['MCP','AI agents','Text to SQL','GitHub Copilot SDK']},
-{co:'Infosys',role:'Specialist Programmer · Pune',when:'Aug 2021 to Oct 2024',pts:[
+{co:'Infosys',logo:'assets/images/infosys-logo.svg',lc:'inf',role:'Specialist Programmer · Pune',when:'Aug 2021 to Oct 2024',pts:[
 'Built large-scale Spark pipelines on Azure HDInsight and Data Factory, cutting processing time by up to 30%.',
 'Built CI/CD pipelines on Azure DevOps for Spark pipelines inherited from another team, which had none, automating their builds and releases.',
 'Received the Outstanding Performance Rating and the INSTA Award in 2022.'],
 t:['Apache Spark','Azure HDInsight','Data Factory','Azure DevOps']}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="item"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.co)}</h3><p class="role">${esc(j.role)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${tags(j.t)}</div></article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="item"><div class="when"><span class="lg"><img class="${j.lc}" src="${j.logo}" alt="${esc(j.co)} logo"></span>${esc(j.when)}</div><div><h3>${esc(j.co)}</h3><p class="role">${esc(j.role)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${tags(j.t)}</div></article>`).join('');
 const projs=[
 {t:'YouTube trend and sentiment analysis',k:'2026',d:'A PySpark pipeline that turns raw state-wise video and comment dumps into a dashboard of what is trending and how people feel about it.',t2:['PySpark','Delta Lake','Sentence-BERT'],u:'youtube-trend-sentiment'},
 {t:'Multi-paradigm image retrieval',k:'2026',d:'Six image retrieval methods compared under the same conditions, from handcrafted descriptors to ResNet-18, plus a 76-dimension descriptor I designed.',t2:['PyTorch','ResNet-18','Gradio'],u:'multi-paradigm-cbir'},
