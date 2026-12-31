@@ -130,6 +130,18 @@ a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underl
 .arch li:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.6));background:light-dark(#fbfaf7,#1a1c1e)}}
 @media(prefers-reduced-motion:reduce){.item,.step,.flow li,.arch li,.sec li{transition:none}.item:hover,.step:hover,.flow li:hover,.sec li:hover,.arch li:hover{transform:none}}
 </style>
+<style>
+.aff{margin-top:22px;max-width:320px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:light-dark(#f8f6f2,#151719);box-shadow:0 1px 2px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.3))}
+.aff-h{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.aff-l{list-style:none;margin:0 0 12px;padding:0;font-size:13px;color:var(--mute);line-height:1.6}
+.aff-logos{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.tile{flex:1;height:42px;border-radius:9px;background:#fff;border:1px solid light-dark(#e2ddd3,#2c2e31);display:grid;place-items:center;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.tile img{max-width:72%;max-height:60%;object-fit:contain;display:block}
+@media(hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px light-dark(rgba(0,0,0,.22),rgba(0,0,0,.7))}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.menu{margin-top:28px}
+main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 18px}
+</style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -139,6 +151,15 @@ a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underl
 <p class="title">AI Software Engineer Intern at Intel</p>
 <p class="title" style="margin-top:2px;color:var(--mute)">M.Tech CSE, IIT Ropar</p>
 <p class="pitch">I build AI agents and the data pipelines behind them.</p>
+<div class="aff" aria-label="Affiliations">
+<p class="aff-h">Affiliations</p>
+<ul class="aff-l"><li>AI Software Engineer Intern @ Intel</li><li>M.Tech CSE @ IIT Ropar</li><li>ex-Specialist Programmer @ Infosys</li></ul>
+<div class="aff-logos">
+<span class="tile" title="Intel"><img src="assets/images/intel.svg" alt="Intel"></span>
+<span class="tile" title="IIT Ropar"><img src="assets/images/logo_iitrpr.webp" alt="IIT Ropar"></span>
+<span class="tile" title="Infosys"><img src="assets/images/infosys-nyn-tagline-svg.svg" alt="Infosys" style="transform:scale(1.5)"></span>
+</div>
+</div>
 <ul class="menu">
 <li><a href="#about">About</a></li>
 <li><a href="#experience">Experience</a></li>
