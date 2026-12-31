@@ -136,7 +136,9 @@ a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underl
 .aff-l{list-style:none;margin:0 0 12px;padding:0;font-size:13px;color:var(--mute);line-height:1.6}
 .aff-logos{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .tile{flex:1;height:42px;border-radius:9px;background:#fff;border:1px solid light-dark(#e2ddd3,#2c2e31);display:grid;place-items:center;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
-.tile img{max-width:72%;max-height:60%;object-fit:contain;display:block}
+.tile img{height:24px;width:auto;max-width:80%;object-fit:contain;display:block}
+.tile img.iit{height:30px}
+.tile img.inf{height:74px;max-width:none}
 @media(hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px light-dark(rgba(0,0,0,.22),rgba(0,0,0,.7))}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .menu{margin-top:28px}
@@ -156,8 +158,8 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <ul class="aff-l"><li>AI Software Engineer Intern @ Intel</li><li>M.Tech CSE @ IIT Ropar</li><li>ex-Specialist Programmer @ Infosys</li></ul>
 <div class="aff-logos">
 <span class="tile" title="Intel"><img src="assets/images/intel.svg" alt="Intel"></span>
-<span class="tile" title="IIT Ropar"><img src="assets/images/logo_iitrpr.webp" alt="IIT Ropar"></span>
-<span class="tile" title="Infosys"><img src="assets/images/infosys-nyn-tagline-svg.svg" alt="Infosys" style="transform:scale(1.5)"></span>
+<span class="tile" title="IIT Ropar"><img class="iit" src="assets/images/logo_iitrpr.webp" alt="IIT Ropar"></span>
+<span class="tile" title="Infosys"><img class="inf" src="assets/images/infosys-nyn-tagline-svg.svg" alt="Infosys"></span>
 </div>
 </div>
 <ul class="menu">
