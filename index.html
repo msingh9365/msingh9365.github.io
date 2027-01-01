@@ -187,12 +187,22 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .glance img,:root:not([data-theme=light]) .lg img{filter:grayscale(1) invert(1) brightness(1.15)}:root:not([data-theme=light]) .glance img:hover,:root:not([data-theme=light]) .item:hover .lg img,:root:not([data-theme=light]) .ed:hover .lg img{filter:grayscale(0) invert(0) brightness(1)}}
 @media(prefers-reduced-motion:reduce){.glance img,.lg img,.lg{transition:none}.glance img:hover,.item:hover .lg,.ed:hover .lg{transform:none}}
 </style>
+<style>
+.roles{margin:8px 0 0;font-size:19px;font-weight:500;color:var(--acc);height:1.5em;overflow:hidden;position:relative}
+.rw{display:block;position:relative;height:1.5em}
+.rw span{position:absolute;left:0;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translateY(60%);filter:blur(3px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.rw span.on{opacity:1;transform:none;filter:none}
+.rw span.out{opacity:0;transform:translateY(-60%);filter:blur(3px)}
+.roles+.title{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.rw span{transition:none}}
+</style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
 <div class="shell">
 <aside>
 <h1 data-egg title="Psst, click me" style="cursor:pointer">Manish Singh</h1>
+<p class="roles" aria-label="AI engineer, ML engineer, data engineer, software engineer"><span class="rw" aria-hidden="true"><span>AI engineer</span><span>ML engineer</span><span>Data engineer</span><span>Software engineer</span></span></p>
 <p class="title">AI Software Engineer Intern at Intel</p>
 <p class="title" style="margin-top:2px;color:var(--mute)">M.Tech CSE, IIT Ropar</p>
 <p class="pitch">I build AI agents and the data pipelines behind them.</p>
@@ -331,6 +341,10 @@ const next=()=>{const n=A[(A.indexOf(R.dataset.accent)+1)%A.length];R.dataset.ac
 document.querySelectorAll('[data-egg]').forEach(e=>e.addEventListener('click',ev=>{if(e.tagName==='A'&&!ev.detail)return;ev.preventDefault();next()}));
 addEventListener('keydown',e=>{if(e.key==='c'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))next()});
 }</script>
+<script>{const w=[...document.querySelectorAll('.rw span')];let i=0,t;w[0].classList.add('on');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=()=>{const a=w[i];a.classList.remove('on');a.classList.add('out');i=(i+1)%w.length;const b=w[i];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('out'),650)};
+if(!still){t=setInterval(step,2400);const r=document.querySelector('.roles');r.addEventListener('mouseenter',()=>clearInterval(t));r.addEventListener('mouseleave',()=>t=setInterval(step,2400))}}</script>
 <script src="terminal.js"></script>
 <script>document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.startsWith('#')&&!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}})</script>
 </body>
