@@ -233,6 +233,24 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
  .mail{padding-top:22px}
 }
 </style>
+<style>
+/* toggle squash */
+.mt.sq{animation:squash .5s cubic-bezier(.3,.7,.3,1)}
+.mt.sq svg{animation:spin .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes squash{0%{transform:scale(1)}25%{transform:scale(1.18,.82)}50%{transform:scale(.9,1.1)}75%{transform:scale(1.04,.97)}100%{transform:scale(1)}}
+@keyframes spin{0%{transform:rotate(-90deg) scale(.5);opacity:0}60%{opacity:1}100%{transform:none}}
+/* magnetic */
+.mag{transition:translate .35s cubic-bezier(.2,.7,.2,1),background-color .2s,border-color .2s}
+/* tab pill glide */
+@media(min-width:1000px){
+ .menu{position:relative}
+ .menu a.on::before{background:transparent}
+ .menu .ind{position:absolute;left:0;top:0;width:56px;height:1px;background:var(--acc);pointer-events:none;transition:translate .45s cubic-bezier(.2,.7,.2,1),opacity .2s}
+}
+/* velocity tilt */
+#projs .item{transform-origin:50% 0}
+@media(prefers-reduced-motion:reduce){.mt.sq,.mt.sq svg{animation:none}.menu .ind{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -398,6 +416,17 @@ async function run(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
     el.classList.add('busy');tx.classList.add('sel');await wait(420);tx.classList.remove('sel');tx.textContent='';await wait(260);
     i=(i+1)%words.length;await type(words[i],i);el.classList.remove('busy');await wait(2600)}}
 run()}</script>
+<script>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const mt=document.getElementById('mt');mt.addEventListener('click',()=>{mt.classList.remove('sq');void mt.offsetWidth;mt.classList.add('sq')});mt.addEventListener('animationend',e=>{if(e.target===mt)mt.classList.remove('sq')});
+if(!still&&fine){const b=document.querySelector('.links .btn.pri');if(b){b.classList.add('mag');addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),R=110;if(d<R){const k=(1-d/R)*.35;b.style.translate=(dx*k).toFixed(1)+'px '+(dy*k).toFixed(1)+'px'}else b.style.translate=''},{passive:true});b.addEventListener('pointerleave',()=>setTimeout(()=>b.style.translate='',60))}}
+const menu=document.querySelector('.menu');if(menu){const ind=document.createElement('span');ind.className='ind';ind.setAttribute('aria-hidden','true');menu.append(ind);
+ const place=()=>{const a=menu.querySelector('a.on')||menu.querySelector('a');const m=menu.getBoundingClientRect(),r=a.getBoundingClientRect();ind.style.translate='0 '+(r.top-m.top+r.height/2).toFixed(1)+'px'};
+ new MutationObserver(place).observe(menu,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',place);place()}
+if(!still&&fine){const P=document.getElementById('projs');let lx=null,lt=0,card=null,tilt=0,raf=0;
+ const tick=()=>{tilt*=.86;if(card)card.style.rotate=tilt.toFixed(2)+'deg';if(Math.abs(tilt)>.02)raf=requestAnimationFrame(tick);else{raf=0;if(card)card.style.rotate=''}};
+ P.addEventListener('pointermove',e=>{const c=e.target.closest('.item');if(!c)return;if(c!==card){if(card)card.style.rotate='';card=c;lx=null}
+  const t=performance.now();if(lx!==null&&t>lt){const v=(e.clientX-lx)/(t-lt);tilt=Math.max(-3,Math.min(3,tilt+v*.9))}lx=e.clientX;lt=t;card.style.transition='background-color .2s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .2s';if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+ P.addEventListener('pointerleave',()=>{if(card){card.style.transition='';card.style.rotate=''}card=null;lx=null})}}</script>
 <script src="terminal.js"></script>
 <script>document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.startsWith('#')&&!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener';if(!a.querySelector('.nt')){const t=document.createElement('span');t.className='sr nt';t.textContent=' (opens in a new tab)';a.append(t)}}})</script>
 </body>
