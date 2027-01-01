@@ -205,8 +205,18 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 .typed+.title{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.dot::after,.typed .ca{animation:none}}
 </style>
+<style>
+.links{flex-wrap:wrap}
+.btn .fi{margin-right:7px;flex:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.btn:hover .fi{transform:translateY(-1px) rotate(-6deg)}
+.links .btn:not(.pri)::after{content:"↗";margin-left:6px;font-size:.85em;opacity:.55;transition:transform .2s,opacity .2s}
+.links .btn:not(.pri):hover::after{opacity:1;transform:translate(2px,-2px)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:8px 14px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px}
+.skip:focus{top:12px}
+</style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 <div class="glow" aria-hidden="true"></div>
 <div class="shell">
 <aside>
@@ -226,7 +236,7 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <li><a href="#contact">Contact</a></li>
 </ul>
 <div class="links">
-<a class="btn pri" href="assets/resume.pdf">Resume (PDF)</a>
+<a class="btn pri" href="assets/resume.pdf"><svg class="fi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Resume<span class="sr"> (PDF)</span></a>
 <a class="btn" href="https://github.com/msingh9365/">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/msingh9365/">LinkedIn</a><a class="btn" href="https://leetcode.com/u/msingh9365/">LeetCode</a>
 </div>
@@ -370,6 +380,6 @@ async function run(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
     i=(i+1)%words.length;await type(words[i],i);el.classList.remove('busy');await wait(2600)}}
 run()}</script>
 <script src="terminal.js"></script>
-<script>document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.startsWith('#')&&!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}})</script>
+<script>document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.startsWith('#')&&!h.startsWith('mailto:')){a.target='_blank';a.rel='noopener';if(!a.querySelector('.nt')){const t=document.createElement('span');t.className='sr nt';t.textContent=' (opens in a new tab)';a.append(t)}}})</script>
 </body>
 </html>
