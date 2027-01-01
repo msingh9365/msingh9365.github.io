@@ -194,11 +194,12 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 .dot{position:relative;width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
-.typed{margin:8px 0 0;font:500 17px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--acc);cursor:pointer;height:1.5em;white-space:nowrap;display:flex;align-items:center}
+.typed{font:500 .95em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);cursor:pointer;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .typed .pr{color:var(--mute);margin-right:.5ch;opacity:.8}
 .typed .tx{white-space:pre}
 .typed .tx.sel{background:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.18));border-radius:2px}
-.typed .ca{display:inline-block;width:.55ch;height:1.05em;margin-left:2px;background:currentColor;border-radius:1px;animation:blink 1.05s steps(1) infinite}
+.typed .ca{display:inline-block;width:.55ch;height:1.05em;margin-left:2px;vertical-align:-.15em;background:currentColor;border-radius:1px;animation:blink 1.05s steps(1) infinite}
 .typed.busy .ca{animation:none}
 @keyframes blink{50%{opacity:0}}
 .typed+.title{margin-top:6px}
@@ -211,10 +212,9 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <aside>
 <p class="now"><span class="dot" aria-hidden="true"></span>Open to AI and ML roles<span class="sep">·</span><span class="open">from 2027</span></p>
 <h1 data-egg title="Psst, click me" style="cursor:pointer">Manish Singh</h1>
-<p class="typed" data-term title="Psst, click me" aria-label="AI engineer, ML engineer, data engineer, software engineer"><span class="pr" aria-hidden="true">~/</span><span class="tx" aria-hidden="true">AI engineer</span><span class="ca" aria-hidden="true"></span></p>
 <p class="title">AI Software Engineer Intern at Intel</p>
 <p class="title" style="margin-top:2px;color:var(--mute)">M.Tech CSE, IIT Ropar</p>
-<p class="pitch">I build AI agents and the data pipelines behind them.</p>
+<p class="pitch">I build <span class="typed" data-term title="Psst, click me"><span class="sr">AI agents, MCP servers, text-to-SQL tools, Spark data pipelines and attack-resistant ML models</span><span class="tx" aria-hidden="true">AI agents</span><span class="ca" aria-hidden="true"></span></span></p>
 <div class="glance" aria-label="Intel, IIT Ropar and Infosys"><img src="assets/images/intel.svg" alt="Intel" title="Intel"><img class="iit" src="assets/images/logo_iitrpr.webp" alt="IIT Ropar" title="IIT Ropar"><img class="inf" src="assets/images/infosys-logo.svg" alt="Infosys" title="Infosys"></div>
 <ul class="menu">
 <li><a href="#about">About</a></li>
@@ -351,8 +351,8 @@ document.querySelectorAll('[data-egg]').forEach(e=>e.addEventListener('click',ev
 addEventListener('keydown',e=>{if(e.key==='c'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))next()});
 }</script>
 <script>{const el=document.querySelector('.typed'),tx=el.querySelector('.tx');
-const words=['AI engineer','ML engineer','Data engineer','Software engineer'];
-const typos={1:[1,'K'],3:[3,'r']};
+const words=['AI agents','MCP servers','text-to-SQL tools','Spark data pipelines','attack-resistant ML models'];
+const typos={1:[2,'V'],3:[3,'t']};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const key=c=>60+Math.random()*70+(c===' '?60:0);
 let held=false;el.addEventListener('mouseenter',()=>held=true);el.addEventListener('mouseleave',()=>held=false);
