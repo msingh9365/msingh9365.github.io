@@ -7,7 +7,7 @@ const D={
  edu:[['M.Tech CSE','IIT Ropar','2025 to 2027'],['B.Tech ECE','Haldia Institute of Technology','2017 to 2021']],
  skills:[['ai','MCP, LangGraph, LangChain, RAG, Pinecone'],['ml','PyTorch, deep learning, computer vision, Transformers'],['lang','Python, C and C++, SQL, Scala'],['data','Spark, PySpark, Kafka, Azure HDInsight, Databricks, Delta Lake'],['ops','Docker, Azure DevOps, CI/CD, Git']],
  projects:[['research','Robust malware detection (M.Tech research)','thesis.html'],['youtube','YouTube trend and sentiment analysis','projects/youtube-trend-sentiment.html'],['cbir','Multi-paradigm image retrieval','projects/multi-paradigm-cbir.html'],['fraud','Real-time fraud detection','projects/credit-card-fraud-detection.html'],['campus','Campus Court','projects/campus-court.html'],['music','Music genre classification','projects/music-genre-classification.html']],
- links:{github:'https://github.com/msingh9365/',linkedin:'https://www.linkedin.com/in/msingh9365/',resume:'assets/resume.pdf',email:'mailto:msingh9365@gmail.com'}
+ links:{github:'https://github.com/msingh9365/',linkedin:'https://www.linkedin.com/in/msingh9365/',leetcode:'https://leetcode.com/u/msingh9365/',resume:'assets/resume.pdf',email:'mailto:msingh9365@gmail.com'}
 };
 const css=`.term-wrap{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
 .term-wrap.on{display:flex}
@@ -33,7 +33,7 @@ const pad=(s,n)=>(s+' '.repeat(n)).slice(0,Math.max(n,s.length+1));
 const table=rows=>{const n=Math.max(...rows.map(r=>r[0].length))+2;rows.forEach(r=>ln(pad(r[0],n)+r.slice(1).join('  ·  ')))};
 const R=document.documentElement,save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const cmds={
- help(){table([['whoami','who I am'],['about','a short bio'],['experience','where I have worked'],['education','degrees'],['skills','what I work with'],['ls projects','list projects'],['open <name>','open a project, or github, linkedin, resume'],['contact','how to reach me'],['theme dark|light','switch light and dark'],['color <name>','graphite, teal, blue or orange'],['clear','clear the screen'],['exit','close the terminal']])},
+ help(){table([['whoami','who I am'],['about','a short bio'],['experience','where I have worked'],['education','degrees'],['skills','what I work with'],['ls projects','list projects'],['open <name>','open a project, or github, linkedin, leetcode, resume'],['contact','how to reach me'],['theme dark|light','switch light and dark'],['color <name>','graphite, teal, blue or orange'],['clear','clear the screen'],['exit','close the terminal']])},
  whoami(){table(D.whoami)},
  about(){ln(D.about)},
  experience(){table(D.exp)},
@@ -41,7 +41,7 @@ const cmds={
  skills(){table(D.skills)},
  ls(a){if(!a||/^projects?\/?$/.test(a)){table(D.projects.map(p=>[p[0],p[1]]));ln('type open <name> to read one','d')}else ln('ls: '+a+': no such directory','e')},
  open(a){a=(a||'').toLowerCase();const p=D.projects.find(p=>p[0]===a||p[1].toLowerCase().includes(a));const l=D.links[a];if(!a){ln('usage: open <name>','e');return}if(p){ln('opening '+p[1]+' …','d');setTimeout(()=>window.open(p[2],'_blank','noopener'),350)}else if(l){ln('opening '+a+' …','d');lnk(l.replace('mailto:',''),l);if(/^https?:/.test(l))window.open(l,'_blank','noopener')}else ln('open: '+a+': not found. Try ls projects','e')},
- contact(){lnk('msingh9365@gmail.com','mailto:msingh9365@gmail.com');lnk('linkedin.com/in/msingh9365',D.links.linkedin);lnk('github.com/msingh9365',D.links.github)},
+ contact(){lnk('msingh9365@gmail.com','mailto:msingh9365@gmail.com');lnk('linkedin.com/in/msingh9365',D.links.linkedin);lnk('github.com/msingh9365',D.links.github);lnk('leetcode.com/u/msingh9365',D.links.leetcode)},
  resume(){cmds.open('resume')},
  theme(a){if(a!=='dark'&&a!=='light'){ln('usage: theme dark|light','e');return}R.dataset.theme=a;save('theme',a);ln('theme set to '+a,'d')},
  color(a){const A=['graphite','teal','blue','orange'];if(!A.includes(a)){ln('usage: color '+A.join('|'),'e');return}R.dataset.accent=a;save('accent',a);ln('colour set to '+a,'d')},
@@ -54,7 +54,7 @@ cmds.colour=cmds.color;cmds.cv=cmds.resume;
 const past=[];let pos=0,last=null;
 const run=raw=>{const s=raw.trim();ln(P+' '+s,'p');if(!s)return;past.push(s);pos=past.length;const [c,...rest]=s.split(/\s+/);const f=cmds[c.toLowerCase()];if(f)f(rest.join(' ').toLowerCase());else ln(c+': command not found. Type help','e');out.scrollTop=out.scrollHeight};
 form.addEventListener('submit',e=>{e.preventDefault();run(inp.value);inp.value=''});
-inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&pos>0){pos--;inp.value=past[pos];e.preventDefault()}else if(e.key==='ArrowDown'){pos=Math.min(past.length,pos+1);inp.value=past[pos]||''}else if(e.key==='Tab'){e.preventDefault();const v=inp.value.toLowerCase();const opts=[...Object.keys(cmds),'ls projects',...D.projects.map(p=>'open '+p[0]),'open github','open linkedin','open resume'].filter(o=>o.startsWith(v));if(opts.length===1)inp.value=opts[0]+' ';else if(opts.length>1)ln(opts.join('   '),'d')}else if(e.key==='Escape')close()});
+inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&pos>0){pos--;inp.value=past[pos];e.preventDefault()}else if(e.key==='ArrowDown'){pos=Math.min(past.length,pos+1);inp.value=past[pos]||''}else if(e.key==='Tab'){e.preventDefault();const v=inp.value.toLowerCase();const opts=[...Object.keys(cmds),'ls projects',...D.projects.map(p=>'open '+p[0]),'open github','open linkedin','open leetcode','open resume'].filter(o=>o.startsWith(v));if(opts.length===1)inp.value=opts[0]+' ';else if(opts.length>1)ln(opts.join('   '),'d')}else if(e.key==='Escape')close()});
 w.addEventListener('click',e=>{if(e.target===w||e.target.hasAttribute('data-x'))close()});
 let opened=false;
 function open(){last=document.activeElement;w.classList.add('on');if(!opened){opened=true;ln('welcome. type help and press enter.','d');cmds.whoami()}setTimeout(()=>inp.focus(),0)}

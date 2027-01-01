@@ -214,19 +214,21 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <h1 data-egg title="Psst, click me" style="cursor:pointer">Manish Singh</h1>
 <p class="title">AI Software Engineer Intern at Intel</p>
 <p class="title" style="margin-top:2px;color:var(--mute)">M.Tech CSE, IIT Ropar</p>
-<p class="pitch">I build <span class="typed" data-term title="Psst, click me"><span class="sr">AI agents, MCP servers, text-to-SQL tools, Spark data pipelines and attack-resistant ML models</span><span class="tx" aria-hidden="true">AI agents</span><span class="ca" aria-hidden="true"></span></span></p>
+<p class="pitch">I build <span class="typed" data-term title="Psst, click me"><span class="sr">AI agents, MCP servers, text-to-SQL tools, RAG pipelines, Spark data pipelines and attack-resistant ML models</span><span class="tx" aria-hidden="true">AI agents</span><span class="ca" aria-hidden="true"></span></span></p>
 <div class="glance" aria-label="Intel, IIT Ropar and Infosys"><img src="assets/images/intel.svg" alt="Intel" title="Intel"><img class="iit" src="assets/images/logo_iitrpr.webp" alt="IIT Ropar" title="IIT Ropar"><img class="inf" src="assets/images/infosys-logo.svg" alt="Infosys" title="Infosys"></div>
 <ul class="menu">
 <li><a href="#about">About</a></li>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#research">Research</a></li>
 <li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#education">Education</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 <div class="links">
 <a class="btn pri" href="assets/resume.pdf">Resume (PDF)</a>
 <a class="btn" href="https://github.com/msingh9365/">GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/msingh9365/">LinkedIn</a>
+<a class="btn" href="https://www.linkedin.com/in/msingh9365/">LinkedIn</a><a class="btn" href="https://leetcode.com/u/msingh9365/">LeetCode</a>
 </div>
 <a class="mail" href="mailto:msingh9365@gmail.com">msingh9365@gmail.com</a>
 </aside>
@@ -272,12 +274,12 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <a class="more" href="projects/index.html">View all projects →</a>
 </section>
 
-<section>
+<section id="skills">
 <h2>Skills</h2>
-<div class="skills" id="skills"></div>
+<div class="skills" id="skill-list"></div>
 </section>
 
-<section>
+<section id="education">
 <h2>Education</h2>
 <div class="edu">
 <div class="ed"><span class="lg"><img class="iit" src="assets/images/logo_iitrpr.webp" alt="IIT Ropar logo"></span><b>M.Tech, Computer Science and Engineering</b><span>IIT Ropar · 2025 to 2027</span></div>
@@ -291,7 +293,7 @@ main h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink);m
 <p>Open to new-grad AI engineer and ML engineer roles starting 2027. Email is the best way to reach me.</p>
 <div class="links" style="margin:0">
 <a class="btn" href="mailto:msingh9365@gmail.com">msingh9365@gmail.com</a>
-<a class="btn" href="https://www.linkedin.com/in/msingh9365/">LinkedIn</a>
+<a class="btn" href="https://www.linkedin.com/in/msingh9365/">LinkedIn</a><a class="btn" href="https://leetcode.com/u/msingh9365/">LeetCode</a>
 <a class="btn" href="https://github.com/msingh9365/">GitHub</a>
 </div>
 </div>
@@ -332,10 +334,11 @@ const skills=[
 ['Data and cloud','Spark, PySpark, Kafka, Azure HDInsight, Databricks, Delta Lake'],
 ['DevOps','Docker, Azure DevOps, CI/CD, Git']
 ];
-document.getElementById('skills').innerHTML=skills.map(([h,s])=>`<div><b>${esc(h)}</b><p>${esc(s)}</p></div>`).join('');
+document.getElementById('skill-list').innerHTML=skills.map(([h,s])=>`<div><b>${esc(h)}</b><p>${esc(s)}</p></div>`).join('');
 const links=[...document.querySelectorAll('.menu a')];
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}},{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+const atEnd=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)links.forEach(a=>a.classList.toggle('on',a.hash==='#contact'))};addEventListener('scroll',atEnd,{passive:true});
 const g=document.querySelector('.glow');addEventListener('pointermove',e=>{g.style.setProperty('--x',e.clientX+'px');g.style.setProperty('--y',e.clientY+'px')},{passive:true});
 }
 </script>
@@ -351,7 +354,7 @@ document.querySelectorAll('[data-egg]').forEach(e=>e.addEventListener('click',ev
 addEventListener('keydown',e=>{if(e.key==='c'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))next()});
 }</script>
 <script>{const el=document.querySelector('.typed'),tx=el.querySelector('.tx');
-const words=['AI agents','MCP servers','text-to-SQL tools','Spark data pipelines','attack-resistant ML models'];
+const words=['AI agents','MCP servers','text-to-SQL tools','RAG pipelines','Spark data pipelines','attack-resistant ML models'];
 const typos={1:[2,'V'],3:[3,'t']};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const key=c=>60+Math.random()*70+(c===' '?60:0);
